@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免费资源 - 心桥对话</title>
+    <meta name="description" content="免费亲子沟通资源，包括博客文章、视频教程和可下载工具包。">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                心桥对话
+            </a>
+            
+            <ul class="navbar-nav">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="resources.html">免费资源</a></li>
+                <li><a href="shop.html">付费商店</a></li>
+                <li><a href="booking.html">预约咨询</a></li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+            
+            <button class="navbar-toggle" aria-label="切换菜单">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 页面标题区 -->
+    <section class="section" style="background: linear-gradient(135deg, var(--primary-100) 0%, var(--accent-100) 100%); padding-top: var(--spacing-2xl); padding-bottom: var(--spacing-2xl);">
+        <div class="container text-center">
+            <h1>免费资源库</h1>
+            <p class="hero-subtitle" style="max-width: 700px; margin: 0 auto;">
+                这里汇集了我多年来总结的亲子沟通技巧、实用工具和深度文章。
+                所有资源完全免费，希望能帮助你开始改变的第一步。
+            </p>
+        </div>
+    </section>
+
+    <!-- 搜索和过滤 -->
+    <section class="section" style="padding-bottom: var(--spacing-md);">
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto;">
+                <div class="form-group" style="margin-bottom: 0;">
+                    <input type="text" class="form-input" placeholder="搜索文章、视频或工具..." 
+                           onkeyup="searchContent(this.value)" style="padding-left: 48px; background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2220%22 height=%2220%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23718096%22 stroke-width=%222%22><circle cx=%2211%22 cy=%2211%22 r=%228%22/><path d=%22m21 21-4.35-4.35%22/></svg>'); background-repeat: no-repeat; background-position: 16px center;">
+                </div>
+                <div class="search-result-count" style="text-align: center; margin-top: var(--spacing-sm); color: var(--neutral-600); font-size: 14px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类导航 -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div style="display: flex; gap: var(--spacing-sm); justify-content: center; flex-wrap: wrap; margin-bottom: var(--spacing-xl);">
+                <button class="btn btn-secondary filter-btn active" data-filter="all" onclick="filterProducts('all')" style="height: 40px; padding: 0 20px; font-size: 14px;">
+                    全部
+                </button>
+                <button class="btn btn-secondary filter-btn" data-filter="青春期" onclick="filterProducts('青春期')" style="height: 40px; padding: 0 20px; font-size: 14px;">
+                    青春期沟通
+                </button>
+                <button class="btn btn-secondary filter-btn" data-filter="学业" onclick="filterProducts('学业')" style="height: 40px; padding: 0 20px; font-size: 14px;">
+                    学业压力
+                </button>
+                <button class="btn btn-secondary filter-btn" data-filter="情绪" onclick="filterProducts('情绪')" style="height: 40px; padding: 0 20px; font-size: 14px;">
+                    情绪管理
+                </button>
+                <button class="btn btn-secondary filter-btn" data-filter="数字" onclick="filterProducts('数字')" style="height: 40px; padding: 0 20px; font-size: 14px;">
+                    数字育儿
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 博客文章 -->
+    <section class="section" id="blog" style="padding-top: 0;">
+        <div class="container">
+            <h2 class="mb-xl">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2" style="vertical-align: middle; margin-right: 8px;">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                深度文章
+            </h2>
+            
+            <div class="grid grid-3">
+                <article class="card searchable-item product-card" data-category="青春期">
+                    <div class="card-image" style="background: linear-gradient(135deg, #1A759F 0%, #0D3D56 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <span class="badge">青春期沟通</span>
+                    <h3 class="card-title">当孩子说"你不懂我"时，该如何回应？</h3>
+                    <p class="card-text">
+                        青春期孩子最常说的话之一。本文分享5种高情商回应方式，帮助你打破对话僵局，重建信任。
+                    </p>
+                    <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--neutral-200); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 14px; color: var(--neutral-600);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            8分钟阅读
+                        </span>
+                        <a href="#" style="color: var(--accent-500); font-weight: 500;">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="card searchable-item product-card" data-category="学业">
+                    <div class="card-image" style="background: linear-gradient(135deg, #F58A07 0%, #F9AD57 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <span class="badge">学业压力</span>
+                    <h3 class="card-title">如何帮助孩子应对考试焦虑？</h3>
+                    <p class="card-text">
+                        从情绪教练的角度，教你陪伴孩子度过考试季。包含具体对话示例和减压技巧。
+                    </p>
+                    <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--neutral-200); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 14px; color: var(--neutral-600);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            10分钟阅读
+                        </span>
+                        <a href="#" style="color: var(--accent-500); font-weight: 500;">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="card searchable-item product-card" data-category="数字">
+                    <div class="card-image" style="background: linear-gradient(135deg, #38A169 0%, #2F855A 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <span class="badge">数字育儿</span>
+                    <h3 class="card-title">手机管理：与其禁止，不如共识</h3>
+                    <p class="card-text">
+                        建立家庭数字设备使用公约的5个步骤，让孩子学会自我管理，而不是对抗规则。
+                    </p>
+                    <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--neutral-200); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 14px; color: var(--neutral-600);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            12分钟阅读
+                        </span>
+                        <a href="#" style="color: var(--accent-500); font-weight: 500;">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="card searchable-item product-card" data-category="情绪">
+                    <div class="card-image" style="background: linear-gradient(135deg, #9F7AEA 0%, #6B46C1 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <span class="badge">情绪管理</span>
+                    <h3 class="card-title">孩子发脾气时，父母的黄金3步骤</h3>
+                    <p class="card-text">
+                        学会CALM法则：连接（Connect）、确认（Acknowledge）、倾听（Listen）、管理（Manage）。
+                    </p>
+                    <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--neutral-200); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 14px; color: var(--neutral-600);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            7分钟阅读
+                        </span>
+                        <a href="#" style="color: var(--accent-500); font-weight: 500;">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="card searchable-item product-card" data-category="青春期">
+                    <div class="card-image" style="background: linear-gradient(135deg, #ED64A6 0%, #D53F8C 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <span class="badge">青春期沟通</span>
+                    <h3 class="card-title">如何与叛逆期孩子建立界限？</h3>
+                    <p class="card-text">
+                        界限不是控制，而是爱的表达。学习如何在尊重孩子自主性的同时，设定清晰的家庭规则。
+                    </p>
+                    <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--neutral-200); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 14px; color: var(--neutral-600);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            11分钟阅读
+                        </span>
+                        <a href="#" style="color: var(--accent-500); font-weight: 500;">阅读全文 →</a>
+                    </div>
+                </article>
+                
+                <article class="card searchable-item product-card" data-category="情绪">
+                    <div class="card-image" style="background: linear-gradient(135deg, #4299E1 0%, #2B6CB0 100%); display: flex; align-items: center; justify-content: center;">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                    </div>
+                    <span class="badge">情绪管理</span>
+                    <h3 class="card-title">培养孩子的情绪词汇：从"还好"到精准表达</h3>
+                    <p class="card-text">
+                        为什么孩子总是回答"还好"？教你如何通过日常对话，丰富孩子的情绪表达能力。
+                    </p>
+                    <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--neutral-200); display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 14px; color: var(--neutral-600);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            9分钟阅读
+                        </span>
+                        <a href="#" style="color: var(--accent-500); font-weight: 500;">阅读全文 →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 视频库 -->
+    <section class="section" id="videos" style="background-color: var(--neutral-100);">
+        <div class="container">
+            <h2 class="mb-xl">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2" style="vertical-align: middle; margin-right: 8px;">
+                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+                视频教程
+            </h2>
+            
+            <div class="grid grid-3">
+                <div class="card searchable-item product-card" data-category="青春期">
+                    <div class="card-image" style="background: linear-gradient(135deg, #0D3D56 0%, #1A759F 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="white" opacity="0.9">
+                            <circle cx="12" cy="12" r="10" fill="white" opacity="0.2"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="white"></polygon>
+                        </svg>
+                        <div style="position: absolute; bottom: 8px; right: 8px; background-color: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">5:32</div>
+                    </div>
+                    <span class="badge">青春期沟通</span>
+                    <h3 class="card-title">5种高效倾听技巧，让孩子愿意对你敞开心扉</h3>
+                    <p class="card-text">
+                        实战演示如何通过身体语言、回应方式和提问技巧，成为孩子信任的倾听者。
+                    </p>
+                    <a href="#" class="btn btn-secondary" style="width: 100%; margin-top: var(--spacing-md);">观看视频</a>
+                </div>
+                
+                <div class="card searchable-item product-card" data-category="情绪">
+                    <div class="card-image" style="background: linear-gradient(135deg, #F58A07 0%, #F9AD57 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="white" opacity="0.9">
+                            <circle cx="12" cy="12" r="10" fill="white" opacity="0.2"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="white"></polygon>
+                        </svg>
+                        <div style="position: absolute; bottom: 8px; right: 8px; background-color: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">7:18</div>
+                    </div>
+                    <span class="badge">情绪管理</span>
+                    <h3 class="card-title">情绪教练实战：从爆发到平静的陪伴过程</h3>
+                    <p class="card-text">
+                        真实案例演示，当孩子情绪崩溃时，父母如何一步步陪伴他们回到平静状态。
+                    </p>
+                    <a href="#" class="btn btn-secondary" style="width: 100%; margin-top: var(--spacing-md);">观看视频</a>
+                </div>
+                
+                <div class="card searchable-item product-card" data-category="学业">
+                    <div class="card-image" style="background: linear-gradient(135deg, #38A169 0%, #2F855A 100%); display: flex; align-items: center; justify-content: center; position: relative;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="white" opacity="0.9">
+                            <circle cx="12" cy="12" r="10" fill="white" opacity="0.2"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8" fill="white"></polygon>
+                        </svg>
+                        <div style="position: absolute; bottom: 8px; right: 8px; background-color: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px;">6:45</div>
+                    </div>
+                    <span class="badge">学业压力</span>
+                    <h3 class="card-title">如何在不增加压力的情况下，谈论孩子的成绩？</h3>
+                    <p class="card-text">
+                        学习用成长型思维框架，和孩子讨论学业表现，激发内在动力而非焦虑。
+                    </p>
+                    <a href="#" class="btn btn-secondary" style="width: 100%; margin-top: var(--spacing-md);">观看视频</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工具下载区 -->
+    <section class="section" id="tools">
+        <div class="container">
+            <h2 class="mb-xl">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary-700)" stroke-width="2" style="vertical-align: middle; margin-right: 8px;">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                免费工具下载
+            </h2>
+            <p class="text-center text-muted mb-xl" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+                这些可打印工具包可以帮助你和家人一起练习沟通技巧。
+                部分工具需要输入邮箱地址后下载（我们会将资源链接发送到你的邮箱）。
+            </p>
+            
+            <div class="grid grid-3">
+                <div class="card searchable-item" style="border: 2px solid var(--accent-100);">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                        <div style="width: 56px; height: 56px; background-color: var(--accent-100); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-500)" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="12" y1="18" x2="12" y2="12"></line>
+                                <line x1="9" y1="15" x2="15" y2="15"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 18px;">家庭情绪词汇表</h3>
+                            <span style="font-size: 14px; color: var(--neutral-600);">PDF · 2页</span>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="font-size: 16px;">
+                        包含100+个情绪词汇，帮助全家人更精准地表达感受。可打印贴在冰箱上。
+                    </p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        免费下载
+                    </button>
+                </div>
+                
+                <div class="card searchable-item" style="border: 2px solid var(--primary-100);">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                        <div style="width: 56px; height: 56px; background-color: var(--primary-100); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-500)" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 18px;">一周亲子连接挑战</h3>
+                            <span style="font-size: 14px; color: var(--neutral-600);">PDF · 4页</span>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="font-size: 16px;">
+                        7天的每日小挑战，帮助你和孩子建立更深的情感连接。包含具体行动指引。
+                    </p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        免费下载
+                    </button>
+                </div>
+                
+                <div class="card searchable-item" style="border: 2px solid rgba(56, 161, 105, 0.3);">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                        <div style="width: 56px; height: 56px; background-color: rgba(56, 161, 105, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 18px;">有效表扬与批评话术卡</h3>
+                            <span style="font-size: 14px; color: var(--neutral-600);">PDF · 6页</span>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="font-size: 16px;">
+                        30+个具体场景的话术示例，教你如何表扬过程而非结果，批评行为而非人格。
+                    </p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        输入邮箱下载
+                    </button>
+                </div>
+                
+                <div class="card searchable-item">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                        <div style="width: 56px; height: 56px; background-color: rgba(159, 122, 234, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9F7AEA" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 18px;">家庭会议模板</h3>
+                            <span style="font-size: 14px; color: var(--neutral-600);">PDF · 3页</span>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="font-size: 16px;">
+                        建立定期家庭会议的流程和议题模板，让全家人都有发声和参与决策的机会。
+                    </p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        输入邮箱下载
+                    </button>
+                </div>
+                
+                <div class="card searchable-item">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                        <div style="width: 56px; height: 56px; background-color: rgba(237, 100, 166, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ED64A6" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 18px;">数字设备使用公约</h3>
+                            <span style="font-size: 14px; color: var(--neutral-600);">PDF · 2页</span>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="font-size: 16px;">
+                        可定制的家庭数字设备使用协议模板，让孩子参与规则制定，提高执行度。
+                    </p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        免费下载
+                    </button>
+                </div>
+                
+                <div class="card searchable-item">
+                    <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                        <div style="width: 56px; height: 56px; background-color: rgba(66, 153, 225, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4299E1" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="margin: 0; font-size: 18px;">冲突解决4步法</h3>
+                            <span style="font-size: 14px; color: var(--neutral-600);">PDF · 3页</span>
+                        </div>
+                    </div>
+                    <p class="text-muted" style="font-size: 16px;">
+                        当家庭成员发生冲突时，用这个流程引导大家找到双赢的解决方案。
+                    </p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: var(--spacing-md);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        输入邮箱下载
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 邮件订阅 CTA -->
+    <section class="section" style="background: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-500) 100%); color: white;">
+        <div class="container text-center">
+            <h2 style="color: white; margin-bottom: var(--spacing-md);">想要更多独家内容？</h2>
+            <p style="color: var(--neutral-100); font-size: 18px; margin-bottom: var(--spacing-xl); max-width: 600px; margin-left: auto; margin-right: auto;">
+                订阅邮件列表，每周获得新文章、视频和工具更新通知。
+            </p>
+            <form class="newsletter-form">
+                <input type="email" class="form-input" placeholder="输入你的邮箱地址" required>
+                <button type="submit" class="btn btn-primary">订阅</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于心桥对话</h4>
+                    <p style="color: var(--neutral-200); line-height: 1.6;">
+                        我是四个孩子的父亲，致力于帮助马来西亚家庭建立更深的亲子连接。
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="TikTok">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="小红书">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="about.html">关于我</a></li>
+                        <li><a href="resources.html">免费资源</a></li>
+                        <li><a href="shop.html">付费商店</a></li>
+                        <li><a href="booking.html">预约咨询</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>资源分类</h4>
+                    <ul>
+                        <li><a href="resources.html#blog">博客文章</a></li>
+                        <li><a href="resources.html#videos">视频库</a></li>
+                        <li><a href="resources.html#tools">工具下载</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>法律信息</h4>
+                    <ul>
+                        <li><a href="#">隐私政策</a></li>
+                        <li><a href="#">服务条款</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 心桥对话。保留所有权利。 | 作者：MiniMax Agent</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
